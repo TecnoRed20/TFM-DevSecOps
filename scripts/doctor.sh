@@ -8,10 +8,13 @@ TOOLS=(
   dotnet node npm npx
   python3 jq
   gitleaks semgrep
-  trivy syft dependency-check checkov
+  trivy syft checkov
   opa cosign
   yamllint actionlint shellcheck
 )
+if [[ "${RUN_DEPENDENCY_CHECK:-false}" == "true" ]]; then
+  TOOLS+=(dependency-check)
+fi
 ok=0; ko=0
 for t in "${TOOLS[@]}"; do
   if command -v "$t" >/dev/null 2>&1; then

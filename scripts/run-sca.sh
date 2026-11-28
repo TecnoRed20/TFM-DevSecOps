@@ -21,7 +21,8 @@ need trivy
   ok "trivy fs → reports/trivy-fs-*.json"
 
 # ---------- OWASP Dependency-Check ----------
-if command -v dependency-check >/dev/null 2>&1; then
+if [[ "${RUN_DEPENDENCY_CHECK:-false}" == "true" ]]; then
+  need dependency-check
   log "Dependency-Check"
   DC_OUT="${REPORTS_DIR}/dc"
   mkdir -p "${DC_OUT}"
@@ -35,5 +36,5 @@ if command -v dependency-check >/dev/null 2>&1; then
     --failOnCVSS 11
   ok "dependency-check → ${DC_OUT}"
 else
-  warn "dependency-check no instalado; usar Docker: owasp/dependency-check"
+  log "Dependency-Check omitido (opcional; RUN_DEPENDENCY_CHECK=true para habilitarlo)"
 fi

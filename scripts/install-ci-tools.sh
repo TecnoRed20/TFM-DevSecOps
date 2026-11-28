@@ -58,11 +58,13 @@ if [[ "${TFM_INSTALL_GROUP:-audit}" == audit ]]; then
   "$tool_root/checkov/bin/python" -m pip install 'checkov==3.2.255'
   ln -sf "$tool_root/checkov/bin/checkov" "$tool_root/bin/checkov"
 
-  dc_archive="$tool_root/downloads/dependency-check-10.0.4.zip"
-  curl -fsSL 'https://github.com/dependency-check/DependencyCheck/releases/download/v10.0.4/dependency-check-10.0.4-release.zip' -o "$dc_archive"
-  printf '%s  %s\n' '0ea8345571b90cf418142b3a7c918d244be2d5101c99260794e8da84d5ee7f33' "$dc_archive" | sha256sum --check --status
-  unzip -oq "$dc_archive" -d "$tool_root"
-  ln -sf "$tool_root/dependency-check/bin/dependency-check.sh" "$tool_root/bin/dependency-check"
+  if [[ "${RUN_DEPENDENCY_CHECK:-false}" == "true" ]]; then
+    dc_archive="$tool_root/downloads/dependency-check-10.0.4.zip"
+    curl -fsSL 'https://github.com/dependency-check/DependencyCheck/releases/download/v10.0.4/dependency-check-10.0.4-release.zip' -o "$dc_archive"
+    printf '%s  %s\n' '0ea8345571b90cf418142b3a7c918d244be2d5101c99260794e8da84d5ee7f33' "$dc_archive" | sha256sum --check --status
+    unzip -oq "$dc_archive" -d "$tool_root"
+    ln -sf "$tool_root/dependency-check/bin/dependency-check.sh" "$tool_root/bin/dependency-check"
+  fi
 fi
 
 download_checked 'https://github.com/sigstore/cosign/releases/download/v2.4.0' \

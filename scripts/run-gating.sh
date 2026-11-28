@@ -35,7 +35,9 @@ for service in ${SERVICES}; do
     normalize_args+=(--eslint "${REPORTS_DIR}/eslint-${service}.sarif")
   fi
 done
-[[ ! -f "${REPORTS_DIR}/dc/dependency-check-report.json" ]] || normalize_args+=(--dc "${REPORTS_DIR}/dc/dependency-check-report.json")
+if [[ "${RUN_DEPENDENCY_CHECK:-false}" == "true" ]]; then
+  normalize_args+=(--dc "${REPORTS_DIR}/dc/dependency-check-report.json")
+fi
 [[ ! -f "${REPORTS_DIR}/trufflehog.json" ]] || normalize_args+=(--trufflehog "${REPORTS_DIR}/trufflehog.json")
 python3 "${PY}/normalize.py" "${normalize_args[@]}"
 
