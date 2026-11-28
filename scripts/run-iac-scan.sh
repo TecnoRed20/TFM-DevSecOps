@@ -9,7 +9,7 @@ need checkov
 need trivy
   log "Checkov"
   checkov \
-    -d "${REPO_ROOT}/infraestructura" "${REPO_ROOT}/codigo" \
+    --directory "${REPO_ROOT}" \
     --framework dockerfile --quiet --output json --soft-fail \
     > "${REPORTS_DIR}/checkov.json"
   ok "checkov → ${REPORTS_DIR}/checkov.json"
