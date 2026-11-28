@@ -51,10 +51,11 @@ if [[ "${TFM_INSTALL_GROUP:-audit}" == audit ]]; then
   python3 -m venv "$tool_root/python"
   "$tool_root/python/bin/python" -m pip install 'PyYAML==6.0.2'
   python3 -m venv "$tool_root/semgrep"
-  "$tool_root/semgrep/bin/python" -m pip install 'semgrep==1.86.0'
+  "$tool_root/semgrep/bin/python" -m pip install 'semgrep==1.86.0' 'setuptools==81.0.0'
+  ln -sf "$tool_root/semgrep/bin/semgrep" "$tool_root/bin/semgrep"
+  ln -sf "$tool_root/semgrep/bin/pysemgrep" "$tool_root/bin/pysemgrep"
   python3 -m venv "$tool_root/checkov"
   "$tool_root/checkov/bin/python" -m pip install 'checkov==3.2.255'
-  ln -sf "$tool_root/semgrep/bin/semgrep" "$tool_root/bin/semgrep"
   ln -sf "$tool_root/checkov/bin/checkov" "$tool_root/bin/checkov"
 
   dc_archive="$tool_root/downloads/dependency-check-10.0.4.zip"

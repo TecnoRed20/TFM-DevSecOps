@@ -66,9 +66,9 @@ rules:
     severity: ERROR
     message: dangerouslySetInnerHTML sin DOMPurify.sanitize es XSS.
     patterns:
-      - pattern: <$EL dangerouslySetInnerHTML={{ __html: $X }} />
-      - pattern-not: <$EL dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize($X) }} />
-      - pattern-not: <$EL dangerouslySetInnerHTML={{ __html: sanitize($X) }} />
+      - pattern: '<$EL dangerouslySetInnerHTML={{ __html: $X }} />'
+      - pattern-not: '<$EL dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize($X) }} />'
+      - pattern-not: '<$EL dangerouslySetInnerHTML={{ __html: sanitize($X) }} />'
 
   # ------- Secrets en código -------
   - id: tfm-hardcoded-jwt-secret
