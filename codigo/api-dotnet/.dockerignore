@@ -1,0 +1,10 @@
+.dockerignore
+.git
+.gitignore
+**/bin
+**/obj
+**/.vs
+TestResults
+*.user
+*.suo
+README.md

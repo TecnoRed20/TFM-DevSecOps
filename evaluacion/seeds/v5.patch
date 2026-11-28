@@ -1,0 +1,16 @@
+diff --git a/codigo/api-dotnet/Dockerfile b/codigo/api-dotnet/Dockerfile
+--- a/codigo/api-dotnet/Dockerfile
++++ b/codigo/api-dotnet/Dockerfile
+@@ -35,3 +35,2 @@
+-HEALTHCHECK --interval=15s --timeout=3s --retries=5 \
+-  CMD ["dotnet","/app/Api.dll","--healthcheck"]
++USER 0
+ ENTRYPOINT ["dotnet","/app/Api.dll"]
+diff --git a/infraestructura/docker-compose.yml b/infraestructura/docker-compose.yml
+--- a/infraestructura/docker-compose.yml
++++ b/infraestructura/docker-compose.yml
+@@ -87,3 +87,4 @@
+     container_name: tfm-api-dotnet
++    privileged: true
+     environment:
+       ASPNETCORE_ENVIRONMENT: Production

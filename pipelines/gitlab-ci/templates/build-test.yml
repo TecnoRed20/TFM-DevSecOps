@@ -1,0 +1,12 @@
+.toolchain:
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends ca-certificates curl git jq unzip xz-utils python3-venv openjdk-17-jre-headless libicu74 libssl3t64 docker.io
+    - export PATH="$HOME/.cache/tfm-tools/bin:$HOME/.cache/tfm-tools/node/bin:$HOME/.cache/tfm-tools/dotnet:$HOME/.cache/tfm-tools/python/bin:$PATH"
+    - export DOTNET_ROOT="$HOME/.cache/tfm-tools/dotnet"
+    - export PIPELINE_BRANCH="${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-$CI_COMMIT_REF_NAME}"
+    - bash scripts/install-ci-tools.sh
+
+.build-test:
+  script:
+    - bash scripts/run-build-test.sh

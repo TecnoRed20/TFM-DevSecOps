@@ -1,0 +1,15 @@
+.sbom:
+  script:
+    - bash scripts/run-sbom.sh
+
+.publish:
+  extends: .toolchain
+  variables:
+    TFM_INSTALL_GROUP: publish
+    MODE: keyless
+  script:
+    - export IMAGE_REGISTRY="$CI_REGISTRY_IMAGE" REGISTRY_HOST="$CI_REGISTRY" REGISTRY_USER="$CI_REGISTRY_USER" REGISTRY_PASSWORD="$CI_REGISTRY_PASSWORD"
+    - export BUILDER_ID="$CI_PROJECT_URL/.gitlab-ci.yml" BUILD_URI="$CI_PROJECT_URL.git" BUILD_TYPE="$CI_PROJECT_URL/-/blob/$CI_COMMIT_SHA/scripts/run-container-build.sh"
+    - export COSIGN_OIDC_ISSUER="$CI_SERVER_URL"
+    - test -n "$COSIGN_CERTIFICATE_IDENTITY"
+    - bash scripts/run-publish.sh

@@ -1,0 +1,65 @@
+# Catálogo formal de vulnerabilidades inyectadas (dataset)
+#
+seeds:
+  - id: V1
+    title: "Newtonsoft.Json 12.0.1 — DoS by deep nesting"
+    service: api-dotnet
+    category: sca
+    expected_detectors: [trivy, dependency-check]
+    expected_severity: high
+    expected_rule:    VULN-HIGH-EPSS
+    cve: CVE-2024-21907
+    cvss: 7.5
+    match:
+      ids: [CVE-2024-21907]
+    gating_condition: "High blocks only with EPSS > 0.5, missing EPSS, or KEV; detection is independent."
+    notes: >-
+      CVSS 7.5 high; EPSS típicamente bajo, pero se documenta como ejemplo
+      de detección SCA por TODOS los analizadores SCA del pipeline.
+
+  - id: V2
+    title: "lodash 4.17.4 — Prototype Pollution"
+    service: svc-node
+    category: sca
+    expected_detectors: [trivy]
+    expected_severity: critical
+    expected_rule:    VULN-CRITICAL
+    cve: CVE-2019-10744
+    cvss: 9.1
+    match:
+      ids: [CVE-2019-10744]
+
+  - id: V3
+    title: "Synthetic JWT fixture; controlled Git history pending"
+    service: repo
+    category: secret
+    expected_detectors: [gitleaks]
+    expected_severity: high
+    expected_rule:    SECRET-FOUND
+    requires_git_history: true
+    match:
+      ids: [tfm-jwt-secret-dotenv]
+      location_contains: infraestructura/.env
+
+  - id: V4
+    title: "SQL Injection via EF Core FromSqlRaw with interpolation"
+    service: api-dotnet
+    category: sast
+    expected_detectors: [semgrep, securitycodescan]
+    expected_severity: high
+    expected_rule:    SAST-HIGH
+    cwe: CWE-89
+    match:
+      ids: [tfm-efcore-sqli-fromsqlraw-interpolated]
+      location_contains: TicketEndpoints.cs
+
+  - id: V5
+    title: "Dockerfile root/no healthcheck and privileged Compose service"
+    service: api-dotnet
+    category: iac
+    expected_detectors: [checkov, trivy-config]
+    expected_severity: high
+    expected_rule:    IAC-HIGH
+    match:
+      ids: [CKV_DOCKER_3, DS002, AVD-DS-0002]
+      location_contains: api-dotnet/Dockerfile

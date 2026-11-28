@@ -1,0 +1,16 @@
+diff --git a/codigo/api-dotnet/Directory.Packages.props b/codigo/api-dotnet/Directory.Packages.props
+--- a/codigo/api-dotnet/Directory.Packages.props
++++ b/codigo/api-dotnet/Directory.Packages.props
+@@ -6,3 +6,4 @@
+   <ItemGroup>
++    <PackageVersion Include="Newtonsoft.Json" Version="12.0.1" />
+     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.10" />
+     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="8.0.10" />
+diff --git a/codigo/api-dotnet/Api/Api.csproj b/codigo/api-dotnet/Api/Api.csproj
+--- a/codigo/api-dotnet/Api/Api.csproj
++++ b/codigo/api-dotnet/Api/Api.csproj
+@@ -11,3 +11,4 @@
+   <ItemGroup>
++    <PackageReference Include="Newtonsoft.Json" />
+     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />

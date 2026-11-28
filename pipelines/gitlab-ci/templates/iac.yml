@@ -1,0 +1,3 @@
+.iac:
+  script:
+    - bash scripts/run-iac-scan.sh
