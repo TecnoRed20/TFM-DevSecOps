@@ -1,0 +1,87 @@
+# Reglas propias. Complementan a las públicas donde estas no llegan.
+# Cada una tiene en casos/ un ejemplo que debe avisar y otro que no.
+rules:
+  # Las reglas públicas de inyección SQL cubren SqlCommand, no las API de EF Core.
+  - id: tfm-efcore-sqli-fromsqlraw
+    languages: [csharp]
+    severity: ERROR
+    message: SQL construido con interpolación o concatenación. Usar FromSqlInterpolated o parámetros.
+    metadata:
+      cwe: "CWE-89: SQL Injection"
+      category: security
+    pattern-either:
+      - pattern: $SET.FromSqlRaw($"...{$X}...", ...)
+      - pattern: $SET.FromSqlRaw($A + $B, ...)
+      - pattern: $SET.FromSqlRaw(String.Format(...), ...)
+      - pattern: $DB.ExecuteSqlRaw($"...{$X}...", ...)
+      - pattern: $DB.ExecuteSqlRaw($A + $B, ...)
+      - pattern: $DB.ExecuteSqlRawAsync($"...{$X}...", ...)
+      - pattern: $DB.ExecuteSqlRawAsync($A + $B, ...)
+
+  - id: tfm-csharp-weak-hash
+    languages: [csharp]
+    severity: WARNING
+    message: MD5 y SHA-1 no son resistentes a colisiones. Usar SHA-256 o, para contraseñas, bcrypt o Argon2.
+    metadata:
+      cwe: "CWE-328: Use of Weak Hash"
+      category: security
+    pattern-either:
+      - pattern: MD5.Create()
+      - pattern: SHA1.Create()
+      - pattern: MD5.HashData(...)
+      - pattern: SHA1.HashData(...)
+
+  - id: tfm-node-exec-request
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Datos de la petición en una orden del sistema.
+    metadata:
+      cwe: "CWE-78: OS Command Injection"
+      category: security
+    mode: taint
+    pattern-sources:
+      - pattern: $REQ.body
+      - pattern: $REQ.query
+      - pattern: $REQ.params
+    pattern-sinks:
+      - pattern: exec(...)
+      - pattern: execSync(...)
+      - pattern: $CP.exec(...)
+      - pattern: $CP.execSync(...)
+
+  # La versión del piloto no reconocía DOMPurify y bloqueaba código correcto.
+  - id: tfm-react-html-sin-sanear
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: HTML insertado sin sanear. Usar DOMPurify.sanitize.
+    metadata:
+      cwe: "CWE-79: Cross-site Scripting"
+      category: security
+    patterns:
+      - pattern: "({__html: $X})"
+      - pattern-not: "({__html: DOMPurify.sanitize(...)})"
+      - pattern-not: "({__html: '...'})"
+
+  - id: tfm-hardcoded-jwt-secret
+    languages: [csharp, javascript, typescript]
+    severity: ERROR
+    message: Clave de firma JWT escrita en el código.
+    metadata:
+      cwe: "CWE-798: Use of Hard-coded Credentials"
+      category: security
+    pattern-regex: (?i)jwt[_-]?(secret|key)\s*[:=]\s*["'][A-Za-z0-9+/=._-]{16,}["']
+
+  # La regla pública equivalente exige la clave `version:`, que Compose ya no usa.
+  - id: tfm-compose-privileged
+    languages: [yaml]
+    severity: ERROR
+    message: Servicio con privilegios completos sobre el anfitrión. Retirar `privileged`.
+    metadata:
+      cwe: "CWE-250: Execution with Unnecessary Privileges"
+      category: security
+    patterns:
+      - pattern-inside: |
+          services:
+            ...
+      - pattern: |
+          privileged: true

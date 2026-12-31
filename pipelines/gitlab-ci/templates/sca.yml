@@ -1,3 +1,0 @@
-.sca:
-  script:
-    - bash scripts/run-sca.sh

@@ -1,42 +1,7 @@
-# Security Policy
+# Seguridad
 
-## Naturaleza académica del repositorio
+Repositorio académico, sin mantenimiento de producción.
 
-Este repositorio forma parte de un Trabajo Fin de Máster (UNIR) y contiene **ramas `seed/*`** con vulnerabilidades introducidas deliberadamente para validar el pipeline DevSecOps. **No usar estas ramas en producción.**
-
-## Versiones soportadas
-
-| Rama | Soporte |
-|---|---|
-| `main` | ✅ Recibe parches |
-| `develop` | ✅ Integración |
-| `seed/*` | ❌ Vulnerable por diseño — no soportada |
-
-## Reporting
-
-Si descubre una vulnerabilidad en `main` (no en `seed/*`):
-
-1. **No** abra un issue público.
-2. Envíe correo cifrado a `REPLACE@unir.es` con asunto `[SECURITY]`.
-3. Incluya: descripción, impacto, PoC, mitigación sugerida.
-4. Recibirá acuse en ≤ 72 h.
-
-## Coordinación
-
-- CVSS v3.1 para puntuación.
-- Embargo público mínimo: 30 días tras parche.
-- Crédito al reportador en `CHANGELOG.md` (si lo desea).
-
-## Cadena de suministro
-
-- Todas las dependencias revisadas por Dependabot semanalmente.
-- Firma de artefactos: cosign keyless (Sigstore).
-- SBOM CycloneDX 1.6 por release.
-- SLSA Build L2 verificable.
-
-## Hardening del repositorio
-
-- Branch protection en `main` (PR + status checks + signed commits).
-- SHA pinning de todas las GitHub Actions externas.
-- Secrets gestionados vía OIDC (sin secrets persistentes cuando es posible).
-- `permissions:` mínimos por workflow.
+- Las vulnerabilidades de `evaluation/seeds` son deliberadas. No hace falta comunicarlas.
+- Para comunicar otra, use el aviso privado de GitHub (*Security → Report a vulnerability*).
+- Las imágenes publicadas se verifican con `pipeline/scripts/verify.sh`. Consulte la [guía de uso](docs/guia-de-uso.md).

@@ -1,0 +1,41 @@
+diff --git a/app/api-dotnet/Api.Tests/packages.lock.json b/app/api-dotnet/Api.Tests/packages.lock.json
+index e5506f6..93d2dc5 100644
+--- a/app/api-dotnet/Api.Tests/packages.lock.json
++++ b/app/api-dotnet/Api.Tests/packages.lock.json
+@@ -872,6 +872,7 @@
+           "Microsoft.EntityFrameworkCore.InMemory": "[8.0.34, )",
+           "Microsoft.EntityFrameworkCore.SqlServer": "[8.0.34, )",
+           "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore": "[8.0.34, )",
++          "Newtonsoft.Json": "[12.0.1, )",
+           "Serilog.AspNetCore": "[8.0.3, )",
+           "Serilog.Formatting.Compact": "[3.0.0, )",
+           "Swashbuckle.AspNetCore": "[6.8.1, )"
+diff --git a/app/api-dotnet/Api/Api.csproj b/app/api-dotnet/Api/Api.csproj
+index e0c3351..46a327e 100644
+--- a/app/api-dotnet/Api/Api.csproj
++++ b/app/api-dotnet/Api/Api.csproj
+@@ -9,6 +9,7 @@
+   </PropertyGroup>
+ 
+   <ItemGroup>
++    <PackageReference Include="Newtonsoft.Json" VersionOverride="12.0.1" />
+     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+     <PackageReference Include="Microsoft.EntityFrameworkCore" />
+diff --git a/app/api-dotnet/Api/packages.lock.json b/app/api-dotnet/Api/packages.lock.json
+index 5579a04..21a3e95 100644
+--- a/app/api-dotnet/Api/packages.lock.json
++++ b/app/api-dotnet/Api/packages.lock.json
+@@ -98,6 +98,12 @@
+           "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions": "8.0.34"
+         }
+       },
++      "Newtonsoft.Json": {
++        "type": "Direct",
++        "requested": "[12.0.1, )",
++        "resolved": "12.0.1",
++        "contentHash": "pBR3wCgYWZGiaZDYP+HHYnalVnPJlpP1q55qvVb+adrDHmFMDc1NAKio61xTwftK3Pw5h7TZJPJEEVMd6ty8rg=="
++      },
+       "SecurityCodeScan.VS2019": {
+         "type": "Direct",
+         "requested": "[5.6.7, )",

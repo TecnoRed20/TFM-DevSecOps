@@ -1,8 +1,0 @@
-name: DevSecOps multi-stack
-description: Execute the shared build, security, SBOM and gating scripts without publishing.
-runs:
-  using: composite
-  steps:
-    - name: Execute shared pipeline
-      shell: bash
-      run: bash scripts/pipeline-local.sh

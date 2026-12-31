@@ -1,3 +1,0 @@
-.gating:
-  script:
-    - bash scripts/run-gating.sh

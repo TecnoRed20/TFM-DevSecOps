@@ -1,0 +1,11 @@
+# Directorios de semgrep-rules que se cargan, relativos a su raíz.
+# El commit está fijado en pipeline/versions.env.
+csharp/lang/security
+csharp/dotnet/security
+javascript/lang/security
+javascript/express/security
+javascript/browser/security
+javascript/jsonwebtoken/security
+javascript/node-crypto/security
+typescript/react/security
+yaml/docker-compose/security

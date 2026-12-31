@@ -1,3 +1,0 @@
-.sast:
-  script:
-    - bash scripts/run-sast.sh

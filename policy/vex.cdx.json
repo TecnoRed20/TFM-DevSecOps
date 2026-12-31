@@ -1,0 +1,28 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "vulnerabilities": [
+    {
+      "id": "CVE-2019-1010022",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-1010022"
+      },
+      "analysis": {
+        "state": "not_affected",
+        "justification": "requires_environment",
+        "detail": "Elude la protección de pila de glibc solo si ya existe otro desbordamiento explotable. NVD lo marca como disputado; los autores de glibc no lo tratan como fallo de seguridad y Debian lo clasifica como «unimportant» y sin corrección. No es explotable por sí sola y no hay versión que la corrija."
+      },
+      "affects": [
+        { "ref": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6" }
+      ],
+      "properties": [
+        { "name": "tfm:responsable", "value": "TecnoRed20" },
+        { "name": "tfm:emitida", "value": "2026-12-31" },
+        { "name": "tfm:caduca", "value": "2027-06-30" },
+        { "name": "tfm:evidencia", "value": "https://security-tracker.debian.org/tracker/CVE-2019-1010022" }
+      ]
+    }
+  ]
+}

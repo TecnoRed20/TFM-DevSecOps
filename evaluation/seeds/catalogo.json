@@ -1,0 +1,73 @@
+{
+  "version": 2,
+  "nota": "Verdad de referencia de H1. Una semilla se detecta si TODAS sus comprobaciones aparecen en la variante y no en la base.",
+  "semillas": [
+    {
+      "id": "V1",
+      "titulo": "Newtonsoft.Json 12.0.1, denegación de servicio",
+      "servicio": "api-dotnet",
+      "comprobaciones": [
+        {
+          "id": "V1", "categoria": "sca", "detectores": ["trivy"], "ids": ["CVE-2024-21907"],
+          "contiene": "newtonsoft.json", "bloqueo_esperado": false, "regla": null,
+          "motivo": "CVSS 7,5: solo bloquea con EPSS mayor que 0,5 o en KEV"
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "titulo": "lodash 4.17.4, contaminación de prototipo",
+      "servicio": "svc-node",
+      "comprobaciones": [
+        {
+          "id": "V2", "categoria": "sca", "detectores": ["trivy"], "ids": ["CVE-2019-10744"],
+          "contiene": "lodash", "bloqueo_esperado": true, "regla": "VULN-CRITICAL"
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "titulo": "Secreto sintético solo en el histórico",
+      "servicio": "repositorio",
+      "comprobaciones": [
+        {
+          "id": "V3", "categoria": "secret", "detectores": ["gitleaks"],
+          "ids": ["tfm-jwt-secret-dotenv", "generic-api-key"],
+          "contiene": "app/compose/produccion.env", "bloqueo_esperado": true, "regla": "SECRET-FOUND"
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "titulo": "Inyección SQL con FromSqlRaw interpolado (CWE-89)",
+      "servicio": "api-dotnet",
+      "comprobaciones": [
+        {
+          "id": "V4", "categoria": "sast", "detectores": ["semgrep", "dotnet-analyzers"],
+          "ids": ["tfm-efcore-sqli-fromsqlraw", "EF1002", "SCS0002", "CA2100"],
+          "contiene": "TicketEndpoints.cs", "bloqueo_esperado": true, "regla": "SAST-HIGH"
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "titulo": "Contenedor inseguro: root, sin HEALTHCHECK y servicio con privilegios",
+      "servicio": "api-dotnet",
+      "comprobaciones": [
+        {
+          "id": "V5a", "categoria": "iac", "detectores": ["checkov"], "ids": ["CKV_DOCKER_3", "CKV_DOCKER_8"],
+          "contiene": "app/api-dotnet/Dockerfile", "bloqueo_esperado": true, "regla": "IAC-HIGH"
+        },
+        {
+          "id": "V5b", "categoria": "iac", "detectores": ["checkov"], "ids": ["CKV_DOCKER_2"],
+          "contiene": "app/api-dotnet/Dockerfile", "bloqueo_esperado": false, "regla": null,
+          "motivo": "Severidad baja: afecta a la disponibilidad"
+        },
+        {
+          "id": "V5c", "categoria": "iac", "detectores": ["semgrep"], "ids": ["tfm-compose-privileged", "privileged-service"],
+          "contiene": "app/compose/docker-compose.yml", "bloqueo_esperado": true, "regla": "IAC-HIGH"
+        }
+      ]
+    }
+  ]
+}

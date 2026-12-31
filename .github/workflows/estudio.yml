@@ -1,0 +1,112 @@
+name: estudio
+
+# Ejecuciones del estudio (H1 y H3). Se lanza al subir una rama estudio/*, que debe
+# apuntar al commit prerregistrado. No publica nada.
+on:
+  push:
+    branches: ["estudio/**"]
+
+permissions:
+  contents: read
+
+env:
+  POLICY_BRANCH: main
+  SNAPSHOT_DIR: ${{ github.workspace }}/../instantaneas/feeds
+  TRIVY_CACHE_DIR: ${{ github.workspace }}/../instantaneas/trivy
+  TRIVY_SKIP_DB_UPDATE: "true"
+
+jobs:
+  instantaneas:
+    name: Congelar EPSS, KEV y base de Trivy
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Herramientas
+        run: bash pipeline/scripts/install-tools.sh audit
+      - name: Descargar instantáneas
+        env:
+          TRIVY_SKIP_DB_UPDATE: "false"
+        run: |
+          mkdir -p "$SNAPSHOT_DIR" "$TRIVY_CACHE_DIR"
+          cp evaluation/data/instantaneas/* "$SNAPSHOT_DIR/"
+          "$HOME/.cache/tfm-tools/bin/trivy" image --download-db-only
+          "$HOME/.cache/tfm-tools/bin/trivy" version --format json | tee "$SNAPSHOT_DIR/../trivy-version.json"
+          sha256sum "$SNAPSHOT_DIR"/* "$TRIVY_CACHE_DIR"/db/* | tee "$SNAPSHOT_DIR/../SHA256SUMS"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: instantaneas
+          path: ${{ github.workspace }}/../instantaneas
+          retention-days: 30
+
+  h1:
+    name: H1 ${{ matrix.variante }} r${{ matrix.repeticion }}
+    needs: instantaneas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        repeticion: [1, 2, 3, 4, 5]
+        variante: [base, V1, V2, V3, V4, V5]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: instantaneas
+          path: ${{ github.workspace }}/../instantaneas
+      - run: bash pipeline/scripts/install-tools.sh audit
+      - name: Sembrar
+        env:
+          DISPOSABLE_CLONE: "true"
+        run: bash evaluation/seeds/apply.sh ${{ matrix.variante }}
+      - name: Auditar
+        run: bash evaluation/ejecutar.sh audit H1 ${{ matrix.variante }} ${{ matrix.repeticion }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: h1-${{ matrix.variante }}-r${{ matrix.repeticion }}
+          path: reports/
+          retention-days: 30
+
+  # Una máquina nueva por ejecución y de una en una, en orden alternado.
+  # El par 0 es de calentamiento y se excluye del análisis.
+  h3:
+    name: H3 par ${{ matrix.par }} ${{ matrix.configuracion }}
+    needs: instantaneas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        par: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        configuracion: [base-t, audit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: instantaneas
+          path: ${{ github.workspace }}/../instantaneas
+      - name: Herramientas
+        run: |
+          started=$(date +%s.%N)
+          bash pipeline/scripts/install-tools.sh audit
+          mkdir -p reports
+          echo "instalacion,$(echo "$(date +%s.%N) - $started" | bc)" > reports/preparacion.csv
+      - name: Medir
+        run: bash evaluation/ejecutar.sh ${{ matrix.configuracion }} H3 base ${{ matrix.par }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: h3-p${{ matrix.par }}-${{ matrix.configuracion }}
+          path: reports/
+          retention-days: 30

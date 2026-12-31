@@ -1,0 +1,14 @@
+diff --git a/app/api-dotnet/Api/Endpoints/TicketEndpoints.cs b/app/api-dotnet/Api/Endpoints/TicketEndpoints.cs
+index f661353..350d350 100644
+--- a/app/api-dotnet/Api/Endpoints/TicketEndpoints.cs
++++ b/app/api-dotnet/Api/Endpoints/TicketEndpoints.cs
+@@ -37,6 +37,9 @@ public static class TicketEndpoints
+     {
+         var g = app.MapGroup("/api/v1/tickets").RequireAuthorization();
+ 
++        g.MapGet("/search", async (string term, AppDbContext db) =>
++            Results.Ok(await db.Tickets.FromSqlRaw($"SELECT * FROM Tickets WHERE Title LIKE '%{term}%'").ToListAsync()));
++
+         g.MapGet("/", async (AppDbContext db, string? status, string? severity, int page = 1, int size = 20) =>
+         {
+             page = Math.Clamp(page, 1, 1000);

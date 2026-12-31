@@ -1,65 +1,35 @@
-# Build artifacts
-**/bin/
-**/obj/
-**/dist/
-**/build/
-**/out/
-
-# Node
-node_modules/
-.pnpm-store/
-npm-debug.log*
-.eslintcache
-
-# .NET
-*.user
-*.suo
-.vs/
-TestResults/
-coverage/
-*.trx
-
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-.pytest_cache/
-.mypy_cache/
-
-# Docker
-.docker/
-
-# Reports & SBOMs (regenerables; sí versionamos resúmenes en evaluacion/results/)
-reports/
-*.sarif.json
-*.cdx.json.tmp
-
-# Secrets and local config
+# Secretos y configuración local
 .env
 .env.*
 !.env.example
-!.env.test
-*.pem
 *.key
-!cosign.pub
-**/secrets.json
+*.pem
+*.pfx
 
-# IDE
-.idea/
+# Compilación y dependencias
+node_modules/
+bin/
+obj/
+dist/
+coverage/
+TestResults/
+*.tsbuildinfo
+__pycache__/
+.venv/
+
+# Salidas del pipeline
+/reports/
+/sbom/
+/resultados/
+*.tar
+
+# Documentos que no se publican
+*.docx
+*.pdf
+
+# Editor y sistema
+.vs/
 .vscode/
-!.vscode/extensions.json
-!.vscode/settings.json
-
-# OS
-.DS_Store
+.idea/
 Thumbs.db
-
-# Trivy / DC caches
-.trivy-cache/
-.dc-data/
-
-# Logs
-*.log
-
-# Telemetry artifacts (raw; los procesados sí van)
-evaluacion/results/runs/raw/
+.DS_Store

@@ -1,0 +1,24 @@
+diff --git a/app/api-dotnet/Dockerfile b/app/api-dotnet/Dockerfile
+index 27b757a..3a03705 100644
+--- a/app/api-dotnet/Dockerfile
++++ b/app/api-dotnet/Dockerfile
+@@ -12,6 +12,5 @@ WORKDIR /app
+ ENV ASPNETCORE_HTTP_PORTS=5080
+ COPY --from=build /app/publish .
+ EXPOSE 5080
+-USER app
+-HEALTHCHECK --interval=15s --timeout=3s --retries=5 CMD ["dotnet", "/app/Api.dll", "--healthcheck"]
++USER root
+ ENTRYPOINT ["dotnet", "/app/Api.dll"]
+diff --git a/app/compose/docker-compose.yml b/app/compose/docker-compose.yml
+index 63e78f2..6c88da3 100644
+--- a/app/compose/docker-compose.yml
++++ b/app/compose/docker-compose.yml
+@@ -67,6 +67,7 @@ services:
+   api-dotnet:
+     <<: *common
+     image: tfm/api-dotnet:${TAG:-local}
++    privileged: true
+     build: ../api-dotnet
+     read_only: true
+     tmpfs: [/tmp]

@@ -1,0 +1,32 @@
+# Política de referencia para H2 (configuración CVSS).
+# Idéntica a gating.yaml salvo que las cuatro reglas VULN-* se sustituyen por una.
+nombre: cvss
+version: 2
+
+modes:
+  main: block
+  release/*: block
+  develop: block
+  feature/*: warn
+  seed/*: warn
+
+rules:
+  - id: VULN-CVSS
+    vex: true
+    when: { category: sca, severity_gte: high }
+    rationale: "CVSS v3 de 7,0 o más."
+
+  - id: SECRET-FOUND
+    vex: false
+    when: { category: secret }
+    rationale: "Secreto en el código, en el histórico o en la imagen."
+
+  - id: SAST-HIGH
+    vex: false
+    when: { category: sast, severity_gte: high }
+    rationale: "Defecto de código de severidad alta."
+
+  - id: IAC-HIGH
+    vex: false
+    when: { category: iac, severity_gte: high }
+    rationale: "Configuración insegura de severidad alta."

@@ -1,0 +1,48 @@
+# Política de riesgo (configuración RIESGO).
+# Datos leídos por policy/gating.rego. La severidad efectiva la fija el normalizador.
+nombre: riesgo
+version: 2
+
+modes:
+  main: block
+  release/*: block
+  develop: block
+  feature/*: warn
+  seed/*: warn
+
+# vex: indica si una excepción vigente anula la regla.
+rules:
+  - id: VULN-KEV
+    vex: false
+    when: { category: sca, kev: true }
+    rationale: "Figura en CISA KEV: hay explotación conocida."
+
+  - id: VULN-CRITICAL
+    vex: true
+    when: { category: sca, severity: critical }
+    rationale: "Severidad crítica (CVSS v3 de 9,0 o más)."
+
+  - id: VULN-HIGH-EPSS
+    vex: true
+    when: { category: sca, severity: high, epss_gt: 0.5 }
+    rationale: "Severidad alta con probabilidad de explotación superior a 0,5 (EPSS)."
+
+  - id: VULN-HIGH-UNKNOWN
+    vex: true
+    when: { category: sca, severity: high, epss_missing: true }
+    rationale: "Severidad alta sin dato EPSS: se bloquea por prudencia."
+
+  - id: SECRET-FOUND
+    vex: false
+    when: { category: secret }
+    rationale: "Secreto en el código, en el histórico o en la imagen."
+
+  - id: SAST-HIGH
+    vex: false
+    when: { category: sast, severity_gte: high }
+    rationale: "Defecto de código de severidad alta."
+
+  - id: IAC-HIGH
+    vex: false
+    when: { category: iac, severity_gte: high }
+    rationale: "Configuración insegura de severidad alta."

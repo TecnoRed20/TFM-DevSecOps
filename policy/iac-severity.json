@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "motivo": "Checkov sin su servicio comercial no informa de severidad; esta tabla la fija de forma explícita (D-06).",
+  "por_defecto": "medium",
+  "severidades": {
+    "CKV_DOCKER_3": "high",
+    "CKV_DOCKER_8": "high",
+    "DS-0002": "high",
+    "tfm-compose-privileged": "high",
+    "privileged-service": "high",
+    "exposing-docker-socket-volume": "high",
+    "CKV_DOCKER_2": "low",
+    "DS-0026": "low"
+  }
+}

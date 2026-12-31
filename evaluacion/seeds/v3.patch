@@ -1,7 +1,0 @@
-diff --git a/infraestructura/.env b/infraestructura/.env
-new file mode 100644
---- /dev/null
-+++ b/infraestructura/.env
-@@ -0,0 +1,2 @@
-+# SYNTHETIC LAB FIXTURE. NOT A VALID CREDENTIAL. NEVER DEPLOY.
-+JWT_SECRET=SyntheticLabOnly_NeverDeploy_01234567890123456789

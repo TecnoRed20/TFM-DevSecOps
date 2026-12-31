@@ -1,0 +1,60 @@
+# Gitleaks: reglas incluidas en la herramienta más las propias (prefijo tfm-).
+title = "tfm-devsecops"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "tfm-jwt-secret-dotenv"
+description = "Clave de firma JWT en un fichero de entorno"
+regex = '''(?i)(?:JWT_SECRET|JWT_KEY)\s*=\s*([A-Za-z0-9+/=._-]{16,})'''
+secretGroup = 1
+keywords = ["jwt_secret", "jwt_key"]
+
+[[rules]]
+id = "tfm-db-password-dotenv"
+description = "Contraseña de base de datos en un fichero de entorno"
+regex = '''(?i)(?:DB|SQL|MSSQL|MONGO)[A-Z_]*PASSWORD\s*=\s*([^\s'"$]{8,})'''
+secretGroup = 1
+keywords = ["password"]
+
+[[rules]]
+id = "tfm-connection-string"
+description = "Cadena de conexión con contraseña"
+regex = '''(?i)Server=[^;\s]+;[^\n]*Password=([^;$\s]{6,})'''
+secretGroup = 1
+keywords = ["password="]
+
+[[rules]]
+id = "tfm-mongo-uri"
+description = "URI de MongoDB con credenciales"
+regex = '''mongodb(?:\+srv)?://[^:\s$]+:([^@\s$]{6,})@'''
+secretGroup = 1
+keywords = ["mongodb"]
+
+# Las excepciones se limitan a plantillas y casos de prueba con valores sintéticos,
+# incluidas las rutas que tenían esos ficheros en el histórico del prototipo.
+[[allowlists]]
+description = "Plantillas de entorno, pruebas y casos de las reglas"
+paths = [
+  '''\.env\.example$''',
+  '''(?:^|/)Api\.Tests/''',
+  '''(?:^|/)test/[^/]+\.test\.ts$''',
+  '''\.test\.tsx?$''',
+  '''^pipeline/rules/casos/''',
+  '''^pipeline/normalizer/tests/''',
+  '''^evaluation/seeds/''',
+  '''^evaluacion/seeds/v3\.patch$''',
+]
+
+[[allowlists]]
+description = "Marcadores que no son valores"
+regexTarget = "match"
+regexes = ['''(?i)replace_me''', '''(?i)changeme''']
+
+[[allowlists]]
+description = "Falso positivo del histórico: nombre y puerto de un servicio en nginx.conf"
+condition = "AND"
+paths = ['''^codigo/web-react/nginx\.conf$''']
+regexTarget = "line"
+regexes = ['''proxy_pass http://api-dotnet:5080/''']

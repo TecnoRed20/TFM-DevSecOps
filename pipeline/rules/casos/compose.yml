@@ -1,0 +1,13 @@
+# Casos de las reglas propias para Compose. `espera:` marca la línea siguiente.
+services:
+  inseguro:
+    image: demo
+    # espera: tfm-compose-privileged
+    privileged: true
+    read_only: true
+  explicito:
+    image: demo
+    privileged: false
+  seguro:
+    image: demo
+    read_only: true

@@ -1,4 +1,0 @@
-.container:
-  script:
-    - bash scripts/run-container-build.sh
-    - bash scripts/run-container-scan.sh
