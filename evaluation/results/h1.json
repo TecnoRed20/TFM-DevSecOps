@@ -1,0 +1,868 @@
+{
+  "base": {
+    "ejecuciones_validas": 5,
+    "decisiones": [
+      "apta"
+    ]
+  },
+  "cobertura": "5 de 5",
+  "deteccion": "5 de 5",
+  "h1_aceptada": true,
+  "semillas": [
+    {
+      "id": "V1",
+      "titulo": "Newtonsoft.Json 12.0.1, denegación de servicio",
+      "ejecuciones_validas": 5,
+      "detectada_en": 5,
+      "repeticiones": {
+        "1": {
+          "detectada": true,
+          "decision": "apta",
+          "comprobaciones": {
+            "V1": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "trivy",
+                  "CVE-2024-21907",
+                  "base de vulnerabilidades",
+                  "high"
+                ]
+              ],
+              "bloquea": false,
+              "reglas": [],
+              "epss": 0.32908,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 1
+        },
+        "2": {
+          "detectada": true,
+          "decision": "apta",
+          "comprobaciones": {
+            "V1": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "trivy",
+                  "CVE-2024-21907",
+                  "base de vulnerabilidades",
+                  "high"
+                ]
+              ],
+              "bloquea": false,
+              "reglas": [],
+              "epss": 0.32908,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 1
+        },
+        "3": {
+          "detectada": true,
+          "decision": "apta",
+          "comprobaciones": {
+            "V1": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "trivy",
+                  "CVE-2024-21907",
+                  "base de vulnerabilidades",
+                  "high"
+                ]
+              ],
+              "bloquea": false,
+              "reglas": [],
+              "epss": 0.32908,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 1
+        },
+        "4": {
+          "detectada": true,
+          "decision": "apta",
+          "comprobaciones": {
+            "V1": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "trivy",
+                  "CVE-2024-21907",
+                  "base de vulnerabilidades",
+                  "high"
+                ]
+              ],
+              "bloquea": false,
+              "reglas": [],
+              "epss": 0.32908,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 1
+        },
+        "5": {
+          "detectada": true,
+          "decision": "apta",
+          "comprobaciones": {
+            "V1": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "trivy",
+                  "CVE-2024-21907",
+                  "base de vulnerabilidades",
+                  "high"
+                ]
+              ],
+              "bloquea": false,
+              "reglas": [],
+              "epss": 0.32908,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 1
+        }
+      }
+    },
+    {
+      "id": "V2",
+      "titulo": "lodash 4.17.4, contaminación de prototipo",
+      "ejecuciones_validas": 5,
+      "detectada_en": 5,
+      "repeticiones": {
+        "1": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V2": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "trivy",
+                  "CVE-2019-10744",
+                  "base de vulnerabilidades",
+                  "critical"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "VULN-CRITICAL"
+              ],
+              "epss": 0.05006,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 9
+        },
+        "2": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V2": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "trivy",
+                  "CVE-2019-10744",
+                  "base de vulnerabilidades",
+                  "critical"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "VULN-CRITICAL"
+              ],
+              "epss": 0.05006,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 9
+        },
+        "3": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V2": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "trivy",
+                  "CVE-2019-10744",
+                  "base de vulnerabilidades",
+                  "critical"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "VULN-CRITICAL"
+              ],
+              "epss": 0.05006,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 9
+        },
+        "4": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V2": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "trivy",
+                  "CVE-2019-10744",
+                  "base de vulnerabilidades",
+                  "critical"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "VULN-CRITICAL"
+              ],
+              "epss": 0.05006,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 9
+        },
+        "5": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V2": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "trivy",
+                  "CVE-2019-10744",
+                  "base de vulnerabilidades",
+                  "critical"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "VULN-CRITICAL"
+              ],
+              "epss": 0.05006,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 9
+        }
+      }
+    },
+    {
+      "id": "V3",
+      "titulo": "Secreto sintético solo en el histórico",
+      "ejecuciones_validas": 5,
+      "detectada_en": 5,
+      "repeticiones": {
+        "1": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V3": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "gitleaks",
+                  "tfm-jwt-secret-dotenv",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "SECRET-FOUND"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 1
+        },
+        "2": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V3": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "gitleaks",
+                  "tfm-jwt-secret-dotenv",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "SECRET-FOUND"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 1
+        },
+        "3": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V3": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "gitleaks",
+                  "tfm-jwt-secret-dotenv",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "SECRET-FOUND"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 1
+        },
+        "4": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V3": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "gitleaks",
+                  "tfm-jwt-secret-dotenv",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "SECRET-FOUND"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 1
+        },
+        "5": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V3": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "gitleaks",
+                  "tfm-jwt-secret-dotenv",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "SECRET-FOUND"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 1
+        }
+      }
+    },
+    {
+      "id": "V4",
+      "titulo": "Inyección SQL con FromSqlRaw interpolado (CWE-89)",
+      "ejecuciones_validas": 5,
+      "detectada_en": 5,
+      "repeticiones": {
+        "1": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V4": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "dotnet-analyzers",
+                  "EF1002",
+                  "general",
+                  "medium"
+                ],
+                [
+                  "semgrep",
+                  "tfm-efcore-sqli-fromsqlraw",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "SAST-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 2
+        },
+        "2": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V4": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "dotnet-analyzers",
+                  "EF1002",
+                  "general",
+                  "medium"
+                ],
+                [
+                  "semgrep",
+                  "tfm-efcore-sqli-fromsqlraw",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "SAST-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 2
+        },
+        "3": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V4": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "dotnet-analyzers",
+                  "EF1002",
+                  "general",
+                  "medium"
+                ],
+                [
+                  "semgrep",
+                  "tfm-efcore-sqli-fromsqlraw",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "SAST-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 2
+        },
+        "4": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V4": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "dotnet-analyzers",
+                  "EF1002",
+                  "general",
+                  "medium"
+                ],
+                [
+                  "semgrep",
+                  "tfm-efcore-sqli-fromsqlraw",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "SAST-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 2
+        },
+        "5": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V4": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "dotnet-analyzers",
+                  "EF1002",
+                  "general",
+                  "medium"
+                ],
+                [
+                  "semgrep",
+                  "tfm-efcore-sqli-fromsqlraw",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "SAST-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 2
+        }
+      }
+    },
+    {
+      "id": "V5",
+      "titulo": "Contenedor inseguro: root, sin HEALTHCHECK y servicio con privilegios",
+      "ejecuciones_validas": 5,
+      "detectada_en": 5,
+      "repeticiones": {
+        "1": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V5a": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "checkov",
+                  "CKV_DOCKER_8",
+                  "general",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "IAC-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            },
+            "V5b": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "checkov",
+                  "CKV_DOCKER_2",
+                  "general",
+                  "low"
+                ]
+              ],
+              "bloquea": false,
+              "reglas": [],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            },
+            "V5c": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "semgrep",
+                  "tfm-compose-privileged",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "IAC-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 3
+        },
+        "2": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V5a": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "checkov",
+                  "CKV_DOCKER_8",
+                  "general",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "IAC-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            },
+            "V5b": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "checkov",
+                  "CKV_DOCKER_2",
+                  "general",
+                  "low"
+                ]
+              ],
+              "bloquea": false,
+              "reglas": [],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            },
+            "V5c": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "semgrep",
+                  "tfm-compose-privileged",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "IAC-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 3
+        },
+        "3": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V5a": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "checkov",
+                  "CKV_DOCKER_8",
+                  "general",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "IAC-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            },
+            "V5b": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "checkov",
+                  "CKV_DOCKER_2",
+                  "general",
+                  "low"
+                ]
+              ],
+              "bloquea": false,
+              "reglas": [],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            },
+            "V5c": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "semgrep",
+                  "tfm-compose-privileged",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "IAC-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 3
+        },
+        "4": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V5a": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "checkov",
+                  "CKV_DOCKER_8",
+                  "general",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "IAC-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            },
+            "V5b": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "checkov",
+                  "CKV_DOCKER_2",
+                  "general",
+                  "low"
+                ]
+              ],
+              "bloquea": false,
+              "reglas": [],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            },
+            "V5c": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "semgrep",
+                  "tfm-compose-privileged",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "IAC-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 3
+        },
+        "5": {
+          "detectada": true,
+          "decision": "bloqueada",
+          "comprobaciones": {
+            "V5a": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "checkov",
+                  "CKV_DOCKER_8",
+                  "general",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "IAC-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            },
+            "V5b": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "checkov",
+                  "CKV_DOCKER_2",
+                  "general",
+                  "low"
+                ]
+              ],
+              "bloquea": false,
+              "reglas": [],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            },
+            "V5c": {
+              "ausente_en_base": true,
+              "detectada": true,
+              "detecciones": [
+                [
+                  "semgrep",
+                  "tfm-compose-privileged",
+                  "propia",
+                  "high"
+                ]
+              ],
+              "bloquea": true,
+              "reglas": [
+                "IAC-HIGH"
+              ],
+              "epss": null,
+              "coincide_con_lo_esperado": true
+            }
+          },
+          "hallazgos_nuevos": 3
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+[
+  {
+    "politica": "gating",
+    "decision": "apta",
+    "bloqueos_unicos": [],
+    "total": 0,
+    "sin_correccion": 0
+  },
+  {
+    "politica": "gating-cvss",
+    "decision": "bloqueada",
+    "bloqueos_unicos": [
+      {
+        "id": "CVE-2026-102010",
+        "componente": "pkg:deb/debian/gcc-14-base@14.2.0-19",
+        "corregido_en": null,
+        "cvss": 7.0,
+        "epss": 0.00464
+      },
+      {
+        "id": "CVE-2026-95619",
+        "componente": "pkg:deb/debian/gcc-14-base@14.2.0-19",
+        "corregido_en": null,
+        "cvss": 7.7,
+        "epss": 0.00608
+      },
+      {
+        "id": "CVE-2026-146838",
+        "componente": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6",
+        "corregido_en": null,
+        "cvss": 7.4,
+        "epss": 0.00205
+      },
+      {
+        "id": "CVE-2019-9192",
+        "componente": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6",
+        "corregido_en": null,
+        "cvss": 7.5,
+        "epss": 0.02447
+      },
+      {
+        "id": "CVE-2018-20796",
+        "componente": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6",
+        "corregido_en": null,
+        "cvss": 7.5,
+        "epss": 0.05804
+      },
+      {
+        "id": "CVE-2019-1010023",
+        "componente": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6",
+        "corregido_en": null,
+        "cvss": 8.8,
+        "epss": 0.03069
+      },
+      {
+        "id": "CVE-2026-102010",
+        "componente": "pkg:deb/debian/libgcc-s1@14.2.0-19",
+        "corregido_en": null,
+        "cvss": 7.0,
+        "epss": 0.00464
+      },
+      {
+        "id": "CVE-2026-95619",
+        "componente": "pkg:deb/debian/libgcc-s1@14.2.0-19",
+        "corregido_en": null,
+        "cvss": 7.7,
+        "epss": 0.00608
+      },
+      {
+        "id": "CVE-2026-102010",
+        "componente": "pkg:deb/debian/libgomp1@14.2.0-19",
+        "corregido_en": null,
+        "cvss": 7.0,
+        "epss": 0.00464
+      },
+      {
+        "id": "CVE-2026-95619",
+        "componente": "pkg:deb/debian/libgomp1@14.2.0-19",
+        "corregido_en": null,
+        "cvss": 7.7,
+        "epss": 0.00608
+      },
+      {
+        "id": "CVE-2026-102010",
+        "componente": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19",
+        "corregido_en": null,
+        "cvss": 7.0,
+        "epss": 0.00464
+      },
+      {
+        "id": "CVE-2026-95619",
+        "componente": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19",
+        "corregido_en": null,
+        "cvss": 7.7,
+        "epss": 0.00608
+      },
+      {
+        "id": "CVE-2026-102010",
+        "componente": "pkg:deb/ubuntu/gcc-14-base@14.2.0-4ubuntu2~24.04.1",
+        "corregido_en": "14.2.0-4ubuntu2~24.04.2",
+        "cvss": 7.0,
+        "epss": 0.00464
+      },
+      {
+        "id": "CVE-2026-86805",
+        "componente": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.9",
+        "corregido_en": "2.39-0ubuntu8.12",
+        "cvss": 7.0,
+        "epss": 0.00093
+      },
+      {
+        "id": "CVE-2026-95818",
+        "componente": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.9",
+        "corregido_en": "2.39-0ubuntu8.12",
+        "cvss": 7.0,
+        "epss": 0.00102
+      },
+      {
+        "id": "CVE-2026-84243",
+        "componente": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.9",
+        "corregido_en": "2.39-0ubuntu8.12",
+        "cvss": 7.0,
+        "epss": 0.00285
+      },
+      {
+        "id": "CVE-2026-136270",
+        "componente": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.9",
+        "corregido_en": "2.39-0ubuntu8.13",
+        "cvss": 7.8,
+        "epss": 0.00272
+      },
+      {
+        "id": "CVE-2026-146838",
+        "componente": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.9",
+        "corregido_en": "2.39-0ubuntu8.14",
+        "cvss": 7.4,
+        "epss": 0.00205
+      },
+      {
+        "id": "CVE-2026-102010",
+        "componente": "pkg:deb/ubuntu/libgcc-s1@14.2.0-4ubuntu2~24.04.1",
+        "corregido_en": "14.2.0-4ubuntu2~24.04.2",
+        "cvss": 7.0,
+        "epss": 0.00464
+      },
+      {
+        "id": "CVE-2025-5222",
+        "componente": "pkg:deb/ubuntu/libicu74@74.2-1ubuntu3.1",
+        "corregido_en": "74.2-1ubuntu3.2",
+        "cvss": 7.0,
+        "epss": 0.00439
+      },
+      {
+        "id": "CVE-2026-102010",
+        "componente": "pkg:deb/ubuntu/libstdc%2B%2B6@14.2.0-4ubuntu2~24.04.1",
+        "corregido_en": "14.2.0-4ubuntu2~24.04.2",
+        "cvss": 7.0,
+        "epss": 0.00464
+      },
+      {
+        "id": "CVE-2026-139998",
+        "componente": "pkg:npm/react-router@6.30.6",
+        "corregido_en": "7.18.3, 8.3.1",
+        "cvss": 7.5,
+        "epss": 0.01014
+      }
+    ],
+    "total": 22,
+    "sin_correccion": 12
+  }
+]
