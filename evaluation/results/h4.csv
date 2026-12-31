@@ -1,0 +1,11 @@
+imagen,prueba,esperado,obtenido,motivo
+api-dotnet,verificacion,correcta,correcta,""
+api-dotnet,otra-identidad,rechazada,rechazada,"Firma rechazada: failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SAN value 'https://github.com/otro/repositorio/.github/workflows/pipeline.yml@refs/heads/main', got 'https://github.com/TecnoRed20/TFM-DevSecOps/.github/workflows/pipeline.yml@refs/heads/main'"
+api-dotnet,digest-ajeno,rechazada,rechazada,"Firma rechazada: error during command execution: no signatures found"
+svc-node,verificacion,correcta,correcta,""
+svc-node,otra-identidad,rechazada,rechazada,"Firma rechazada: failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SAN value 'https://github.com/otro/repositorio/.github/workflows/pipeline.yml@refs/heads/main', got 'https://github.com/TecnoRed20/TFM-DevSecOps/.github/workflows/pipeline.yml@refs/heads/main'"
+svc-node,digest-ajeno,rechazada,rechazada,"Firma rechazada: error during command execution: no signatures found"
+web-react,verificacion,correcta,correcta,""
+web-react,otra-identidad,rechazada,rechazada,"Firma rechazada: failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SAN value 'https://github.com/otro/repositorio/.github/workflows/pipeline.yml@refs/heads/main', got 'https://github.com/TecnoRed20/TFM-DevSecOps/.github/workflows/pipeline.yml@refs/heads/main'"
+web-react,digest-ajeno,rechazada,rechazada,"Firma rechazada: error during command execution: no signatures found"
+externa,sin-firma,rechazada,rechazada,"Firma rechazada: error during command execution: no signatures found"

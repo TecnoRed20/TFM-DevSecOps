@@ -1,0 +1,35 @@
+[
+  {
+    "imagen": "ghcr.io/tecnored20/tfm-devsecops/api-dotnet@sha256:4c44b6a35a3a9252a0dd1b1fcede47dfd475b09678c576fb9f098467524804d3",
+    "firma": true,
+    "sbom": true,
+    "procedencia": true,
+    "componentes_sbom": 584,
+    "version_cyclonedx": "1.7",
+    "constructor": "https://github.com/TecnoRed20/TFM-DevSecOps/.github/workflows/pipeline.yml@refs/heads/main",
+    "commit": "6e1967c077e56900d8dbbe92d43d5ac62667e5c2",
+    "ejecucion": "https://github.com/TecnoRed20/TFM-DevSecOps/actions/runs/53013058139/attempts/1"
+  },
+  {
+    "imagen": "ghcr.io/tecnored20/tfm-devsecops/svc-node@sha256:96bbc2fc541e4775c7289e0ba5f9e8a9a75fc01ebed801480db3f31754eb78be",
+    "firma": true,
+    "sbom": true,
+    "procedencia": true,
+    "componentes_sbom": 1565,
+    "version_cyclonedx": "1.7",
+    "constructor": "https://github.com/TecnoRed20/TFM-DevSecOps/.github/workflows/pipeline.yml@refs/heads/main",
+    "commit": "6e1967c077e56900d8dbbe92d43d5ac62667e5c2",
+    "ejecucion": "https://github.com/TecnoRed20/TFM-DevSecOps/actions/runs/53013058139/attempts/1"
+  },
+  {
+    "imagen": "ghcr.io/tecnored20/tfm-devsecops/web-react@sha256:b6cbe193e3bee28903bd5e7053055eaf85dbbdc17a0ddb8b8ed624b789c3f8ac",
+    "firma": true,
+    "sbom": true,
+    "procedencia": true,
+    "componentes_sbom": 111,
+    "version_cyclonedx": "1.7",
+    "constructor": "https://github.com/TecnoRed20/TFM-DevSecOps/.github/workflows/pipeline.yml@refs/heads/main",
+    "commit": "6e1967c077e56900d8dbbe92d43d5ac62667e5c2",
+    "ejecucion": "https://github.com/TecnoRed20/TFM-DevSecOps/actions/runs/53013058139/attempts/1"
+  }
+]

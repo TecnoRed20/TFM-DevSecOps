@@ -1,0 +1,61 @@
+{
+  "a": {
+    "plataforma": "github",
+    "commit": "6e1967c077e56900d8dbbe92d43d5ac62667e5c2",
+    "ejecucion": "https://github.com/TecnoRed20/TFM-DevSecOps/actions/runs/53013058139",
+    "decision": "apta",
+    "reglas": [],
+    "hallazgos": 101,
+    "por_detector": {
+      "trivy": 101
+    },
+    "politica_sha256": "c6e1be81832cf028b75f961fed5ca194aad615f9dc92b7638354e6da3c41e2c4",
+    "epss": "2026-12-31T12:00:20Z",
+    "kev": "2026-12-31T16:00:17.7836Z",
+    "base_trivy": "2026-12-31T07:08:14.143578721Z",
+    "segundos_por_etapa": {
+      "secrets": 1.207,
+      "build-test": 36.325,
+      "sast": 12.405,
+      "sca": 6.059,
+      "iac": 3.249,
+      "images": 58.205,
+      "image-scan": 3.779,
+      "sbom": 10.455,
+      "decide": 1.392
+    },
+    "segundos": 133.1
+  },
+  "b": {
+    "plataforma": "gitlab",
+    "commit": "6e1967c077e56900d8dbbe92d43d5ac62667e5c2",
+    "ejecucion": "http://gitlab.tfm.test:8929/root/tfm-devsecops/-/jobs/2",
+    "decision": "apta",
+    "reglas": [],
+    "hallazgos": 101,
+    "por_detector": {
+      "trivy": 101
+    },
+    "politica_sha256": "c6e1be81832cf028b75f961fed5ca194aad615f9dc92b7638354e6da3c41e2c4",
+    "epss": "2026-12-31T12:00:20Z",
+    "kev": "2026-12-31T16:00:17.7836Z",
+    "base_trivy": "2026-12-31T07:08:14.143578721Z",
+    "segundos_por_etapa": {
+      "secrets": 1.121,
+      "build-test": 52.48,
+      "sast": 11.422,
+      "sca": 16.949,
+      "iac": 5.214,
+      "images": 104.679,
+      "image-scan": 3.402,
+      "sbom": 11.16,
+      "decide": 2.245
+    },
+    "segundos": 208.7
+  },
+  "comunes": 101,
+  "solo_a": [],
+  "solo_b": [],
+  "misma_decision": true,
+  "mismos_hallazgos": true
+}

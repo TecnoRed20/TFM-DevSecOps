@@ -18,7 +18,8 @@ services:
       ACCEPT_EULA: "Y"
       MSSQL_PID: Developer
       MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?}
-    cap_add: [SETUID, SETGID, CHOWN, DAC_OVERRIDE]
+    # El binario declara NET_BIND_SERVICE: sin ella no se puede ejecutar.
+    cap_add: [SETUID, SETGID, CHOWN, DAC_OVERRIDE, NET_BIND_SERVICE]
     volumes: ["sqlserver-data:/var/opt/mssql"]
     networks: [backend]
     healthcheck:
@@ -54,7 +55,7 @@ services:
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?}
       MONGO_INITDB_DATABASE: tfm
       MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?}
-    cap_add: [SETUID, SETGID, CHOWN]
+    cap_add: [SETUID, SETGID, CHOWN, DAC_OVERRIDE]
     volumes: ["mongo-data:/data/db", "./db/mongo:/docker-entrypoint-initdb.d:ro"]
     networks: [backend]
     healthcheck:

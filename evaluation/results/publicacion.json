@@ -1,0 +1,24 @@
+{
+  "commit": "6e1967c077e56900d8dbbe92d43d5ac62667e5c2",
+  "ejecucion": "https://github.com/TecnoRed20/TFM-DevSecOps/actions/runs/53013058139",
+  "imagenes": [
+    {
+      "servicio": "api-dotnet",
+      "imagen": "ghcr.io/tecnored20/tfm-devsecops/api-dotnet",
+      "digest": "sha256:4c44b6a35a3a9252a0dd1b1fcede47dfd475b09678c576fb9f098467524804d3",
+      "configuracion_auditada": "sha256:df0a65082a556aca408bc51a74cf2fed203be535661250e304363ee9b2e0983f"
+    },
+    {
+      "servicio": "svc-node",
+      "imagen": "ghcr.io/tecnored20/tfm-devsecops/svc-node",
+      "digest": "sha256:96bbc2fc541e4775c7289e0ba5f9e8a9a75fc01ebed801480db3f31754eb78be",
+      "configuracion_auditada": "sha256:4ac84f46065779743b8c0dedd4b86dc06bba6f621e4a221b15799d16f6a83269"
+    },
+    {
+      "servicio": "web-react",
+      "imagen": "ghcr.io/tecnored20/tfm-devsecops/web-react",
+      "digest": "sha256:b6cbe193e3bee28903bd5e7053055eaf85dbbdc17a0ddb8b8ed624b789c3f8ac",
+      "configuracion_auditada": "sha256:8ddcd284ac38af50baef4cfbf65a0cdf35805100bd79ba31b00f3a72dbb62835"
+    }
+  ]
+}
