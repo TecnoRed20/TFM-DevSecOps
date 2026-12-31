@@ -1,0 +1,236 @@
+{
+  "conjunto": {
+    "hallazgos_unicos_sca": 418,
+    "bloqueados_cvss": 153,
+    "bloqueados_riesgo": 20,
+    "bloqueos_totales_cvss": 157,
+    "bloqueos_totales_riesgo": 24
+  },
+  "etiquetas": {
+    "no accionable": 150,
+    "accionable": 3
+  },
+  "motivo_no_accionable": {
+    "sin corrección": 19,
+    "sin exposición": 131
+  },
+  "por_etiqueta": {
+    "accionable": {
+      "cvss": 3,
+      "riesgo": 1,
+      "liberados": 2,
+      "liberados_pct": 66.7
+    },
+    "no accionable": {
+      "cvss": 150,
+      "riesgo": 19,
+      "liberados": 131,
+      "liberados_pct": 87.3
+    },
+    "indeterminado": {
+      "cvss": 0,
+      "riesgo": 0,
+      "liberados": 0,
+      "liberados_pct": null
+    }
+  },
+  "solo_riesgo": 0,
+  "reduccion_no_accionables_pct": 87.3,
+  "reduccion_total_pct": 86.9,
+  "accionables_perdidos": 2,
+  "accionables_perdidos_pct": 66.7,
+  "discriminacion_pp": 20.6,
+  "kev": {
+    "presentes": 3,
+    "bloqueados_cvss": 3,
+    "bloqueados_riesgo": 3
+  },
+  "accionables": [
+    {
+      "id": "CVE-2026-88092",
+      "componente": "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-x64@8.0.31",
+      "bloquea_riesgo": true
+    },
+    {
+      "id": "CVE-2026-111181",
+      "componente": "pkg:npm/body-parser@1.20.3",
+      "bloquea_riesgo": false
+    },
+    {
+      "id": "CVE-2026-87776",
+      "componente": "pkg:npm/compression@1.7.5",
+      "bloquea_riesgo": false
+    }
+  ],
+  "h2_aceptada": true,
+  "sensibilidad": {
+    "epss": {
+      "0.01": {
+        "por_etiqueta": {
+          "accionable": {
+            "cvss": 3,
+            "riesgo": 1,
+            "liberados": 2,
+            "liberados_pct": 66.7
+          },
+          "no accionable": {
+            "cvss": 150,
+            "riesgo": 49,
+            "liberados": 101,
+            "liberados_pct": 67.3
+          },
+          "indeterminado": {
+            "cvss": 0,
+            "riesgo": 0,
+            "liberados": 0,
+            "liberados_pct": null
+          }
+        },
+        "solo_riesgo": 0,
+        "reduccion_no_accionables_pct": 67.3,
+        "reduccion_total_pct": 67.3,
+        "accionables_perdidos": 2,
+        "accionables_perdidos_pct": 66.7
+      },
+      "0.05": {
+        "por_etiqueta": {
+          "accionable": {
+            "cvss": 3,
+            "riesgo": 1,
+            "liberados": 2,
+            "liberados_pct": 66.7
+          },
+          "no accionable": {
+            "cvss": 150,
+            "riesgo": 20,
+            "liberados": 130,
+            "liberados_pct": 86.7
+          },
+          "indeterminado": {
+            "cvss": 0,
+            "riesgo": 0,
+            "liberados": 0,
+            "liberados_pct": null
+          }
+        },
+        "solo_riesgo": 0,
+        "reduccion_no_accionables_pct": 86.7,
+        "reduccion_total_pct": 86.3,
+        "accionables_perdidos": 2,
+        "accionables_perdidos_pct": 66.7
+      },
+      "0.1": {
+        "por_etiqueta": {
+          "accionable": {
+            "cvss": 3,
+            "riesgo": 1,
+            "liberados": 2,
+            "liberados_pct": 66.7
+          },
+          "no accionable": {
+            "cvss": 150,
+            "riesgo": 19,
+            "liberados": 131,
+            "liberados_pct": 87.3
+          },
+          "indeterminado": {
+            "cvss": 0,
+            "riesgo": 0,
+            "liberados": 0,
+            "liberados_pct": null
+          }
+        },
+        "solo_riesgo": 0,
+        "reduccion_no_accionables_pct": 87.3,
+        "reduccion_total_pct": 86.9,
+        "accionables_perdidos": 2,
+        "accionables_perdidos_pct": 66.7
+      },
+      "0.5": {
+        "por_etiqueta": {
+          "accionable": {
+            "cvss": 3,
+            "riesgo": 1,
+            "liberados": 2,
+            "liberados_pct": 66.7
+          },
+          "no accionable": {
+            "cvss": 150,
+            "riesgo": 19,
+            "liberados": 131,
+            "liberados_pct": 87.3
+          },
+          "indeterminado": {
+            "cvss": 0,
+            "riesgo": 0,
+            "liberados": 0,
+            "liberados_pct": null
+          }
+        },
+        "solo_riesgo": 0,
+        "reduccion_no_accionables_pct": 87.3,
+        "reduccion_total_pct": 86.9,
+        "accionables_perdidos": 2,
+        "accionables_perdidos_pct": 66.7
+      }
+    },
+    "indeterminados_como_accionables": {
+      "por_etiqueta": {
+        "accionable": {
+          "cvss": 3,
+          "riesgo": 1,
+          "liberados": 2,
+          "liberados_pct": 66.7
+        },
+        "no accionable": {
+          "cvss": 150,
+          "riesgo": 19,
+          "liberados": 131,
+          "liberados_pct": 87.3
+        },
+        "indeterminado": {
+          "cvss": 0,
+          "riesgo": 0,
+          "liberados": 0,
+          "liberados_pct": null
+        }
+      },
+      "solo_riesgo": 0,
+      "reduccion_no_accionables_pct": 87.3,
+      "reduccion_total_pct": 86.9,
+      "accionables_perdidos": 2,
+      "accionables_perdidos_pct": 66.7
+    },
+    "indeterminados_como_no_accionables": {
+      "por_etiqueta": {
+        "accionable": {
+          "cvss": 3,
+          "riesgo": 1,
+          "liberados": 2,
+          "liberados_pct": 66.7
+        },
+        "no accionable": {
+          "cvss": 150,
+          "riesgo": 19,
+          "liberados": 131,
+          "liberados_pct": 87.3
+        },
+        "indeterminado": {
+          "cvss": 0,
+          "riesgo": 0,
+          "liberados": 0,
+          "liberados_pct": null
+        }
+      },
+      "solo_riesgo": 0,
+      "reduccion_no_accionables_pct": 87.3,
+      "reduccion_total_pct": 86.9,
+      "accionables_perdidos": 2,
+      "accionables_perdidos_pct": 66.7
+    },
+    "cvss_maximo": {
+      "cvss": 181,
+      "riesgo": 28
+    }
+  }
+}

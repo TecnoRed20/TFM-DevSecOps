@@ -110,3 +110,25 @@ jobs:
           name: h3-p${{ matrix.par }}-${{ matrix.configuracion }}
           path: reports/
           retention-days: 30
+
+  # Un único fichero con todo: es el que se conserva como evidencia.
+  reunir:
+    name: Reunir resultados
+    needs: [h1, h3]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: h*
+          path: estudio
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: instantaneas
+          path: instantaneas
+      - run: cp instantaneas/trivy-version.json instantaneas/SHA256SUMS estudio/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: estudio-completo
+          path: estudio/
+          retention-days: 90

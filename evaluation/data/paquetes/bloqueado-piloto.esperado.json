@@ -1,0 +1,13 @@
+{
+  "decision": "bloqueada",
+  "reglas": [
+    "IAC-HIGH",
+    "SAST-HIGH",
+    "VULN-CRITICAL",
+    "VULN-HIGH-EPSS",
+    "VULN-KEV"
+  ],
+  "infracciones": 29,
+  "politica_sha256": "c6e1be81832cf028b75f961fed5ca194aad615f9dc92b7638354e6da3c41e2c4",
+  "infracciones_sha256": "898a91050ed4b39da0129434886e0f4923a2957c3e4c6b2e1dea846ed7061f9d"
+}
