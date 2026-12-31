@@ -121,12 +121,8 @@ def identify(vulnerability: dict[str, Any]) -> tuple[str, list[str]]:
     if not CVE.fullmatch(identifier):
         candidates = {match.upper() for alias in aliases for match in CVE.findall(alias)}
         if not candidates:
-            candidates = {
-                match.upper()
-                for reference in vulnerability.get("References") or []
-                if "nvd.nist.gov" in reference
-                for match in CVE.findall(reference)
-            }
+            texts = [vulnerability.get("Title") or "", *(vulnerability.get("References") or [])]
+            candidates = {match.upper() for text in texts for match in CVE.findall(text)}
         if len(candidates) == 1:
             aliases.add(identifier)
             identifier = candidates.pop()
