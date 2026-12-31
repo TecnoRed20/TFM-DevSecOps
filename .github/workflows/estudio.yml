@@ -11,8 +11,8 @@ permissions:
 
 env:
   POLICY_BRANCH: main
-  SNAPSHOT_DIR: ${{ github.workspace }}/../instantaneas/feeds
-  TRIVY_CACHE_DIR: ${{ github.workspace }}/../instantaneas/trivy
+  SNAPSHOT_DIR: /tmp/instantaneas/feeds
+  TRIVY_CACHE_DIR: /tmp/instantaneas/trivy
   TRIVY_SKIP_DB_UPDATE: "true"
 
 jobs:
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: instantaneas
-          path: ${{ github.workspace }}/../instantaneas
+          path: /tmp/instantaneas
           retention-days: 30
 
   h1:
@@ -59,7 +59,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: instantaneas
-          path: ${{ github.workspace }}/../instantaneas
+          path: /tmp/instantaneas
       - run: bash pipeline/scripts/install-tools.sh audit
       - name: Sembrar
         env:
@@ -95,7 +95,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: instantaneas
-          path: ${{ github.workspace }}/../instantaneas
+          path: /tmp/instantaneas
       - name: Herramientas
         run: |
           started=$(date +%s.%N)
